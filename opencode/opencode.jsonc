@@ -293,6 +293,25 @@
           // invalid_scope. Drop chat:write (and the history scopes) to stay read-only.
           "scope": "search:read.public search:read.private search:read.im search:read.mpim search:read.users search:read.files files:read channels:history groups:history im:history mpim:history channels:read groups:read im:read mpim:read users:read users:read.email chat:write"
         }
+      },
+      "sheets": {
+        // Google publishes no dynamic client registration either (OpenCode
+        // answers "Incompatible auth server"), so like Slack this needs an
+        // OAuth client from a Google Cloud project. Disabled until the env
+        // vars exist. See readme.md#opencode-config.
+        "type": "remote",
+        "url": "https://sheetsmcp.googleapis.com/mcp/v1",
+        "disabled": true,
+        "oauth": {
+          "client_id": "{env:GOOGLE_SHEETS_MCP_CLIENT_ID}",
+          "client_secret": "{env:GOOGLE_SHEETS_MCP_CLIENT_SECRET}",
+          "callback_port": 4289,
+          "redirect_uri": "http://localhost:4289/callback",
+          // The four scopes Google's Sheets MCP guide adds on the client's
+          // Data Access page, plus offline_access: without a refresh token
+          // Google asks for a fresh sign-in hourly.
+          "scope": "https://www.googleapis.com/auth/spreadsheets https://www.googleapis.com/auth/spreadsheets.readonly https://www.googleapis.com/auth/drive.file https://www.googleapis.com/auth/drive.readonly offline_access"
+        }
       }
     }
   }

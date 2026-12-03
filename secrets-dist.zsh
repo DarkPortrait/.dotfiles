@@ -39,3 +39,10 @@ export KANEO_WORKSPACE_ID=""
 # slack server disabled in opencode.jsonc.
 export SLACK_MCP_CLIENT_ID=""
 export SLACK_MCP_CLIENT_SECRET=""
+
+# Google Sheets MCP (optional): Google's official Sheets MCP server supports no
+# dynamic client registration, so it needs an OAuth client from a Google Cloud
+# project (see readme.md#opencode-config). Leave blank to keep the sheets
+# server disabled in opencode.jsonc.
+export GOOGLE_SHEETS_MCP_CLIENT_ID=""
+export GOOGLE_SHEETS_MCP_CLIENT_SECRET=""
