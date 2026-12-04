@@ -276,6 +276,11 @@
         "type": "remote",
         "url": "https://mcp.resend.com/mcp"
       },
+      "sentry": {
+        // Scope to one organization with https://mcp.sentry.dev/mcp/<org-slug>.
+        "type": "remote",
+        "url": "https://mcp.sentry.dev/mcp"
+      },
       "slack": {
         // No dynamic client registration: needs an OAuth client from your own Slack app.
         "type": "remote",
