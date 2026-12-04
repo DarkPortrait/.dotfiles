@@ -29,13 +29,31 @@ export GIT_CONFIG_VALUE_0=""
 export MULTI_MODEL_GATEWAY_API_KEY=""
 export DEEPSEEK_CODING_PLAN_API_KEY=""
 
-# Kaneo API key and workspace ID (Settings > Account > Developer Settings > API Keys;
-# the workspace ID is the segment after /dashboard/workspace/ in the app URL)
+# Kaneo API credentials (Settings > Account > Developer Settings > API Keys;
+# the workspace ID is the segment after /dashboard/workspace/ in the app URL).
+# The kaneo MCP signs in with OAuth instead, so these are for direct API calls
+# (curl, the Kaneo CLI) rather than for the MCP.
 export KANEO_API_KEY=""
 export KANEO_WORKSPACE_ID=""
+export KANEO_BASE_URL="https://cloud.kaneo.app/api"
+
+# Acctuate Data API admin logins (POST $URL/auth/login)
+export AC_DATA_API_DEV_URL=""
+export AC_DATA_API_DEV_USER=""
+export AC_DATA_API_DEV_PASSWORD=""
+export AC_DATA_API_STAGING_URL=""
+export AC_DATA_API_STAGING_USER=""
+export AC_DATA_API_STAGING_PASSWORD=""
 
 # Slack MCP (optional): the official Slack MCP server needs an OAuth client from
 # an internal Slack app (https://api.slack.com/apps). Leave blank to keep the
 # slack server disabled in opencode.jsonc.
 export SLACK_MCP_CLIENT_ID=""
 export SLACK_MCP_CLIENT_SECRET=""
+
+# Google Sheets MCP (optional): Google's official Sheets MCP server supports no
+# dynamic client registration, so it needs an OAuth client from a Google Cloud
+# project (see readme.md#opencode-config). Leave blank to keep the sheets
+# server disabled in opencode.jsonc.
+export GOOGLE_MCP_CLIENT_ID=""
+export GOOGLE_MCP_CLIENT_SECRET=""

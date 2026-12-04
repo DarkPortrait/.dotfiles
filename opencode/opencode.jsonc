@@ -1,8 +1,9 @@
 {
   // API keys come from ~/.dotfiles/secrets.zsh (template: secrets-dist.zsh).
-  // Secrets: MULTI_MODEL_GATEWAY_API_KEY, DEEPSEEK_CODING_PLAN_API_KEY, KANEO_API_KEY, KANEO_WORKSPACE_ID
-  // and optionally SLACK_MCP_CLIENT_ID/SLACK_MCP_CLIENT_SECRET.
-  // ClickUp, Figma and Resend use their official remote MCPs (OAuth: opencode mcp auth <name>).
+  // Secrets: MULTI_MODEL_GATEWAY_API_KEY, DEEPSEEK_CODING_PLAN_API_KEY, KANEO_API_KEY,
+  // KANEO_WORKSPACE_ID, KANEO_BASE_URL and optionally SLACK_MCP_CLIENT_ID/SLACK_MCP_CLIENT_SECRET,
+  // GOOGLE_MCP_CLIENT_ID/GOOGLE_MCP_CLIENT_SECRET.
+  // ClickUp, Figma, Kaneo and Resend use their official remote MCPs (OAuth: opencode mcp auth <name>).
   // Slack's official MCP needs an OAuth client from your own Slack app, so it ships
   // disabled. See readme.md#opencode-config.
   "$schema": "https://opencode.ai/config.json",
@@ -258,24 +259,31 @@
     "servers": {
       "figma": {
         "type": "remote",
-        "url": "https://mcp.figma.com/mcp"
+        "url": "https://mcp.figma.com/mcp",
+        // Same as clickup below: Figma answers server/discover with
+        // "Method not found", so it is a 2025-era server. Skipping the probe
+        // avoids the fatal-on-ECONNRESET negotiation path.
+        "protocol": "legacy"
       },
       "clickup": {
         "type": "remote",
-        "url": "https://mcp.clickup.com/mcp"
+        "url": "https://mcp.clickup.com/mcp",
+        // ClickUp is a 2025-era server (initialize works, server/discover
+        // returns 400). The default version-negotiation probe fails hard on
+        // ECONNRESET instead of falling back, and mcp.clickup.com drops idle
+        // keep-alive connections after ~1 minute, so a stale socket at startup
+        // marked the server failed for the whole session. Skipping the probe
+        // uses the legacy initialize handshake, which OpenCode retries.
+        "protocol": "legacy"
       },
       "kaneo": {
-        "type": "local",
-        "command": [
-          "npx",
-          "-y",
-          "@sadamdi/kaneo-mcp",
-          "serve"
-        ],
-        "environment": {
-          "KANEO_API_KEY": "{env:KANEO_API_KEY}",
-          "KANEO_WORKSPACE_ID": "{env:KANEO_WORKSPACE_ID}"
-        }
+        "type": "remote",
+        // Kaneo ships an official MCP endpoint on every instance, so this entry
+        // needs no package and no key: OpenCode's OAuth flow (dynamic client
+        // registration + PKCE) signs in and stores the token. The KANEO_* values
+        // in secrets.zsh stay for direct API calls. Swap the URL for a self-hosted
+        // instance's /api/mcp.
+        "url": "https://cloud.kaneo.app/api/mcp"
       },
       "resend": {
         // Resend's hosted MCP signs in with OAuth, like ClickUp and Figma:
@@ -299,6 +307,45 @@
           // Must be a subset of the app's user scopes, or Slack answers
           // invalid_scope. Drop chat:write (and the history scopes) to stay read-only.
           "scope": "search:read.public search:read.private search:read.im search:read.mpim search:read.users search:read.files files:read channels:history groups:history im:history mpim:history channels:read groups:read im:read mpim:read users:read users:read.email chat:write"
+        }
+      },
+      "sheets": {
+        // Google publishes no dynamic client registration either (OpenCode
+        // answers "Incompatible auth server"), so this needs an OAuth client
+        // from a Google Cloud project. It is enabled once that client and its
+        // secrets exist; set "disabled": true on a machine that has neither.
+        // The docs entry below reuses this same client.
+        "type": "remote",
+        "url": "https://sheetsmcp.googleapis.com/mcp/v1",
+        "oauth": {
+          "client_id": "{env:GOOGLE_MCP_CLIENT_ID}",
+          "client_secret": "{env:GOOGLE_MCP_CLIENT_SECRET}",
+          "callback_port": 4289,
+          "redirect_uri": "http://localhost:4289/callback",
+          // The four scopes Google's Sheets MCP guide adds on the client's
+          // Data Access page, plus offline_access: without a refresh token
+          // Google asks for a fresh sign-in hourly.
+          "scope": "https://www.googleapis.com/auth/spreadsheets https://www.googleapis.com/auth/spreadsheets.readonly https://www.googleapis.com/auth/drive.file https://www.googleapis.com/auth/drive.readonly offline_access"
+        }
+      },
+      "docs": {
+        // Google publishes no dynamic client registration either, so this reuses
+        // the Google Cloud OAuth client shared with the sheets entry above and only
+        // adds its own loopback port and Docs scopes. Add
+        // http://localhost:4290/callback to that client's authorized redirect
+        // URIs and the Docs scopes to its Data Access page. See
+        // readme.md#opencode-config.
+        "type": "remote",
+        "url": "https://docsmcp.googleapis.com/mcp/v1",
+        "oauth": {
+          "client_id": "{env:GOOGLE_MCP_CLIENT_ID}",
+          "client_secret": "{env:GOOGLE_MCP_CLIENT_SECRET}",
+          "callback_port": 4290,
+          "redirect_uri": "http://localhost:4290/callback",
+          // The four scopes Google's Docs MCP guide adds on the client's
+          // Data Access page, plus offline_access: without a refresh token
+          // Google asks for a fresh sign-in hourly.
+          "scope": "https://www.googleapis.com/auth/documents https://www.googleapis.com/auth/documents.readonly https://www.googleapis.com/auth/drive.file https://www.googleapis.com/auth/drive.readonly offline_access"
         }
       }
     }
