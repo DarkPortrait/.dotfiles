@@ -29,10 +29,13 @@ export GIT_CONFIG_VALUE_0=""
 export MULTI_MODEL_GATEWAY_API_KEY=""
 export DEEPSEEK_CODING_PLAN_API_KEY=""
 
-# Kaneo API key and workspace ID (Settings > Account > Developer Settings > API Keys;
-# the workspace ID is the segment after /dashboard/workspace/ in the app URL)
+# Kaneo API credentials (Settings > Account > Developer Settings > API Keys;
+# the workspace ID is the segment after /dashboard/workspace/ in the app URL).
+# The kaneo MCP signs in with OAuth instead, so these are for direct API calls
+# (curl, the Kaneo CLI) rather than for the MCP.
 export KANEO_API_KEY=""
 export KANEO_WORKSPACE_ID=""
+export KANEO_BASE_URL="https://cloud.kaneo.app/api"
 
 # Acctuate Data API admin logins (POST $URL/auth/login)
 export AC_DATA_API_DEV_URL=""
