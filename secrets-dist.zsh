@@ -44,5 +44,5 @@ export SLACK_MCP_CLIENT_SECRET=""
 # dynamic client registration, so it needs an OAuth client from a Google Cloud
 # project (see readme.md#opencode-config). Leave blank to keep the sheets
 # server disabled in opencode.jsonc.
-export GOOGLE_SHEETS_MCP_CLIENT_ID=""
-export GOOGLE_SHEETS_MCP_CLIENT_SECRET=""
+export GOOGLE_MCP_CLIENT_ID=""
+export GOOGLE_MCP_CLIENT_SECRET=""

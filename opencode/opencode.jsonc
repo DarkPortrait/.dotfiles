@@ -303,8 +303,8 @@
         "type": "remote",
         "url": "https://sheetsmcp.googleapis.com/mcp/v1",
         "oauth": {
-          "client_id": "{env:GOOGLE_SHEETS_MCP_CLIENT_ID}",
-          "client_secret": "{env:GOOGLE_SHEETS_MCP_CLIENT_SECRET}",
+          "client_id": "{env:GOOGLE_MCP_CLIENT_ID}",
+          "client_secret": "{env:GOOGLE_MCP_CLIENT_SECRET}",
           "callback_port": 4289,
           "redirect_uri": "http://localhost:4289/callback",
           // The four scopes Google's Sheets MCP guide adds on the client's
@@ -315,16 +315,16 @@
       },
       "docs": {
         // Google publishes no dynamic client registration either, so this reuses
-        // the Google Cloud OAuth client from the sheets entry above and only adds
-        // its own loopback port and Docs scopes. Add
+        // the Google Cloud OAuth client shared with the sheets entry above and only
+        // adds its own loopback port and Docs scopes. Add
         // http://localhost:4290/callback to that client's authorized redirect
         // URIs and the Docs scopes to its Data Access page. See
         // readme.md#opencode-config.
         "type": "remote",
         "url": "https://docsmcp.googleapis.com/mcp/v1",
         "oauth": {
-          "client_id": "{env:GOOGLE_SHEETS_MCP_CLIENT_ID}",
-          "client_secret": "{env:GOOGLE_SHEETS_MCP_CLIENT_SECRET}",
+          "client_id": "{env:GOOGLE_MCP_CLIENT_ID}",
+          "client_secret": "{env:GOOGLE_MCP_CLIENT_SECRET}",
           "callback_port": 4290,
           "redirect_uri": "http://localhost:4290/callback",
           // The four scopes Google's Docs MCP guide adds on the client's

@@ -153,10 +153,12 @@ Slack only accepts HTTPS redirect URLs outside localhost, so a loopback
 
 #### Google MCP servers: Sheets and Docs (optional)
 
-`sheets` and `docs` share one Google Cloud OAuth client. Like Slack, Google's
+`sheets` and `docs` share one Google Cloud OAuth client, which both entries
+read from `GOOGLE_MCP_CLIENT_ID`/`GOOGLE_MCP_CLIENT_SECRET`. Like Slack, Google's
 servers support no dynamic client registration, so OAuth has to come from your
-own project instead of `/mcps` auto-discovery. Docs adds only its own loopback
-port and scopes on top of the Sheets setup. On a new machine:
+own project instead of `/mcps` auto-discovery. The client carries the Sheets and
+Docs scopes; each entry only contributes its own loopback port and scope list.
+On a new machine:
 
 1. Follow "Quick setup for personal use" in Google's
    [Sheets MCP guide](https://developers.google.com/workspace/sheets/api/guides/configure-mcp-server):
@@ -173,7 +175,7 @@ port and scopes on top of the Sheets setup. On a new machine:
    [Docs MCP guide](https://developers.google.com/workspace/docs/api/guides/configure-mcp-server)
    to the client's Data Access page.
 4. Put the client's ID and Secret in
-   `GOOGLE_SHEETS_MCP_CLIENT_ID`/`GOOGLE_SHEETS_MCP_CLIENT_SECRET` in
+   `GOOGLE_MCP_CLIENT_ID`/`GOOGLE_MCP_CLIENT_SECRET` in
    `secrets.zsh` (the same pair feeds both entries), then restart the TUI so
    the background service picks them up.
 5. Sign in to each server from `/mcps`. On a machine where you don't want one,
@@ -206,7 +208,7 @@ Three things are deliberately **not** in git and must be copied or re-created by
    See [OpenCode Config](#opencode-config). The Slack MCP is opt-in: fill in
    `SLACK_MCP_CLIENT_ID`/`SLACK_MCP_CLIENT_SECRET` and re-enable it there. So
    is the Google Sheets MCP: fill in
-   `GOOGLE_SHEETS_MCP_CLIENT_ID`/`GOOGLE_SHEETS_MCP_CLIENT_SECRET` and
+   `GOOGLE_MCP_CLIENT_ID`/`GOOGLE_MCP_CLIENT_SECRET` and
    re-enable it the same way. The Google Docs MCP rides on that same client:
    add its loopback redirect URI and Docs scopes when you want it.
 3. OpenCode provider logins — run `opencode auth login` per provider (stored in
