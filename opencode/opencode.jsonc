@@ -312,6 +312,26 @@
           // Google asks for a fresh sign-in hourly.
           "scope": "https://www.googleapis.com/auth/spreadsheets https://www.googleapis.com/auth/spreadsheets.readonly https://www.googleapis.com/auth/drive.file https://www.googleapis.com/auth/drive.readonly offline_access"
         }
+      },
+      "docs": {
+        // Google publishes no dynamic client registration either, so this reuses
+        // the Google Cloud OAuth client from the sheets entry above and only adds
+        // its own loopback port and Docs scopes. Add
+        // http://localhost:4290/callback to that client's authorized redirect
+        // URIs and the Docs scopes to its Data Access page. See
+        // readme.md#opencode-config.
+        "type": "remote",
+        "url": "https://docsmcp.googleapis.com/mcp/v1",
+        "oauth": {
+          "client_id": "{env:GOOGLE_SHEETS_MCP_CLIENT_ID}",
+          "client_secret": "{env:GOOGLE_SHEETS_MCP_CLIENT_SECRET}",
+          "callback_port": 4290,
+          "redirect_uri": "http://localhost:4290/callback",
+          // The four scopes Google's Docs MCP guide adds on the client's
+          // Data Access page, plus offline_access: without a refresh token
+          // Google asks for a fresh sign-in hourly.
+          "scope": "https://www.googleapis.com/auth/documents https://www.googleapis.com/auth/documents.readonly https://www.googleapis.com/auth/drive.file https://www.googleapis.com/auth/drive.readonly offline_access"
+        }
       }
     }
   }
