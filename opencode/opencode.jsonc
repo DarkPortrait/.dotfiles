@@ -296,12 +296,12 @@
       },
       "sheets": {
         // Google publishes no dynamic client registration either (OpenCode
-        // answers "Incompatible auth server"), so like Slack this needs an
-        // OAuth client from a Google Cloud project. Disabled until the env
-        // vars exist. See readme.md#opencode-config.
+        // answers "Incompatible auth server"), so this needs an OAuth client
+        // from a Google Cloud project. It is enabled once that client and its
+        // secrets exist; set "disabled": true on a machine that has neither.
+        // The docs entry below reuses this same client.
         "type": "remote",
         "url": "https://sheetsmcp.googleapis.com/mcp/v1",
-        "disabled": true,
         "oauth": {
           "client_id": "{env:GOOGLE_SHEETS_MCP_CLIENT_ID}",
           "client_secret": "{env:GOOGLE_SHEETS_MCP_CLIENT_SECRET}",
