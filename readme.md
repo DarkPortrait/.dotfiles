@@ -134,13 +134,14 @@ opencode auth login     # pick the provider, paste the key
 opencode auth list      # see what is stored
 ```
 
-ClickUp, Figma and Kaneo use their official remote MCPs and log in with OAuth
-once per machine:
+ClickUp, Figma, Kaneo and Resend use their official remote MCPs and log in with
+OAuth once per machine:
 
 ```bash
 opencode mcp auth clickup
 opencode mcp auth figma
 opencode mcp auth kaneo
+opencode mcp auth resend
 ```
 
 #### Slack MCP (optional)
@@ -212,8 +213,8 @@ Three things are deliberately **not** in git and must be copied or re-created by
 
 1. `~/.dotfiles/secrets.zsh` — git identity, provider API keys, the Kaneo API
    key, workspace ID and base URL, per-machine overrides. See [ZSH Config](#zsh-config).
-2. OpenCode MCP logins — `opencode mcp auth clickup`, `opencode mcp auth figma`
-   and `opencode mcp auth kaneo`.
+2. OpenCode MCP logins — `opencode mcp auth clickup`, `opencode mcp auth figma`,
+   `opencode mcp auth kaneo` and `opencode mcp auth resend`.
    See [OpenCode Config](#opencode-config). The Slack MCP is opt-in: fill in
    `SLACK_MCP_CLIENT_ID`/`SLACK_MCP_CLIENT_SECRET` and re-enable it there. So
    is the Google Sheets MCP: fill in
