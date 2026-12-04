@@ -1,8 +1,9 @@
 {
   // API keys come from ~/.dotfiles/secrets.zsh (template: secrets-dist.zsh).
-  // Secrets: MULTI_MODEL_GATEWAY_API_KEY, DEEPSEEK_CODING_PLAN_API_KEY, KANEO_API_KEY, KANEO_WORKSPACE_ID
-  // and optionally SLACK_MCP_CLIENT_ID/SLACK_MCP_CLIENT_SECRET.
-  // ClickUp and Figma use their official remote MCPs (OAuth: opencode mcp auth <name>).
+  // Secrets: MULTI_MODEL_GATEWAY_API_KEY, DEEPSEEK_CODING_PLAN_API_KEY, KANEO_API_KEY,
+  // KANEO_WORKSPACE_ID, KANEO_BASE_URL and optionally SLACK_MCP_CLIENT_ID/SLACK_MCP_CLIENT_SECRET,
+  // GOOGLE_MCP_CLIENT_ID/GOOGLE_MCP_CLIENT_SECRET.
+  // ClickUp, Figma and Kaneo use their official remote MCPs (OAuth: opencode mcp auth <name>).
   // Slack's official MCP needs an OAuth client from your own Slack app, so it ships
   // disabled. See readme.md#opencode-config.
   "$schema": "https://opencode.ai/config.json",
@@ -265,17 +266,13 @@
         "url": "https://mcp.clickup.com/mcp"
       },
       "kaneo": {
-        "type": "local",
-        "command": [
-          "npx",
-          "-y",
-          "@sadamdi/kaneo-mcp",
-          "serve"
-        ],
-        "environment": {
-          "KANEO_API_KEY": "{env:KANEO_API_KEY}",
-          "KANEO_WORKSPACE_ID": "{env:KANEO_WORKSPACE_ID}"
-        }
+        "type": "remote",
+        // Kaneo ships an official MCP endpoint on every instance, so this entry
+        // needs no package and no key: OpenCode's OAuth flow (dynamic client
+        // registration + PKCE) signs in and stores the token. The KANEO_* values
+        // in secrets.zsh stay for direct API calls. Swap the URL for a self-hosted
+        // instance's /api/mcp.
+        "url": "https://cloud.kaneo.app/api/mcp"
       },
       "slack": {
         // Slack publishes no dynamic client registration, so a plain URL is not
