@@ -112,9 +112,16 @@ ln -s ~/.dotfiles/opencode ~/.config/opencode
 ```
 
 API keys are read from the environment, not the config:
-`MULTI_MODEL_GATEWAY_API_KEY` and `DEEPSEEK_CODING_PLAN_API_KEY` (providers) and
-`KANEO_API_KEY`/`KANEO_WORKSPACE_ID` (kaneo MCP) come from `secrets.zsh`, so
-opencode must be started from a shell that has sourced it.
+`MULTI_MODEL_GATEWAY_API_KEY` and `DEEPSEEK_CODING_PLAN_API_KEY` (providers)
+come from `secrets.zsh`, so opencode must be started from a shell that has
+sourced it.
+
+The kaneo MCP does not work that way: its entry sources `secrets.zsh` itself
+and passes every `KANEO_*` value — `KANEO_API_KEY`, `KANEO_WORKSPACE_ID`,
+`KANEO_BASE_URL` (API base URL, default `https://cloud.kaneo.app/api`), and
+`KANEO_LANG` (reply language, `en` here) — to the MCP process. So it never
+reads the service env, and a rotated key or a changed URL or language takes
+effect on the next MCP restart, not the next TUI restart.
 
 The background service (TUI and `opencode serve --service`) is a child of the
 shell that first launched the TUI, so it only sees env vars that shell had.

@@ -29,10 +29,15 @@ export GIT_CONFIG_VALUE_0=""
 export MULTI_MODEL_GATEWAY_API_KEY=""
 export DEEPSEEK_CODING_PLAN_API_KEY=""
 
-# Kaneo API key and workspace ID (Settings > Account > Developer Settings > API Keys;
-# the workspace ID is the segment after /dashboard/workspace/ in the app URL)
+# Kaneo API key, workspace ID, and MCP defaults (Settings > Account > Developer
+# Settings > API Keys; the workspace ID is the segment after
+# /dashboard/workspace/ in the app URL). The kaneo MCP reads all four from this
+# file, which it sources itself, so nothing here depends on the service env.
 export KANEO_API_KEY=""
 export KANEO_WORKSPACE_ID=""
+# Base URL of the Kaneo API, and the language kaneo-mcp replies in.
+export KANEO_BASE_URL="https://cloud.kaneo.app/api"
+export KANEO_LANG="en"
 
 # Slack MCP (optional): the official Slack MCP server needs an OAuth client from
 # an internal Slack app (https://api.slack.com/apps). Leave blank to keep the

@@ -1,7 +1,7 @@
 {
   // API keys come from ~/.dotfiles/secrets.zsh (template: secrets-dist.zsh).
-  // Secrets: MULTI_MODEL_GATEWAY_API_KEY, DEEPSEEK_CODING_PLAN_API_KEY, KANEO_API_KEY, KANEO_WORKSPACE_ID
-  // and optionally SLACK_MCP_CLIENT_ID/SLACK_MCP_CLIENT_SECRET.
+  // Secrets: MULTI_MODEL_GATEWAY_API_KEY, DEEPSEEK_CODING_PLAN_API_KEY, KANEO_API_KEY, KANEO_WORKSPACE_ID,
+  // KANEO_BASE_URL, KANEO_LANG and optionally SLACK_MCP_CLIENT_ID/SLACK_MCP_CLIENT_SECRET.
   // ClickUp and Figma use their official remote MCPs (OAuth: opencode mcp auth <name>).
   // Slack's official MCP needs an OAuth client from your own Slack app, so it ships
   // disabled. See readme.md#opencode-config.
@@ -266,19 +266,17 @@
       },
       "kaneo": {
         "type": "local",
-        // Sourcing secrets.zsh here rather than passing {env:KANEO_API_KEY}:
-        // the service's environment is captured when it starts, so a key
-        // rotation left the MCP holding a dead key until OpenCode restarted.
-        // secrets.zsh is assignments only (no stdout output), so it is safe to
-        // source into a process that speaks JSON-RPC over stdio.
+        // Every KANEO_* value — API key, workspace ID, base URL, language — comes
+        // from secrets.zsh, which this command sources at process start. Nothing
+        // here reads the service's environment: that snapshot goes stale when a
+        // key is rotated, leaving the MCP holding a dead value until OpenCode
+        // restarted. secrets.zsh is assignments only (no stdout output), so it is
+        // safe to source into a process that speaks JSON-RPC over stdio.
         "command": [
           "zsh",
           "-c",
           "source ~/.dotfiles/secrets.zsh && exec npx -y @sadamdi/kaneo-mcp serve"
-        ],
-        "environment": {
-          "KANEO_WORKSPACE_ID": "{env:KANEO_WORKSPACE_ID}"
-        }
+        ]
       },
       "slack": {
         // Slack publishes no dynamic client registration, so a plain URL is not
