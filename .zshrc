@@ -8,7 +8,8 @@ export PATH="/opt/homebrew/bin:/opt/homebrew/sbin:$PATH"
 # load a random theme each time oh-my-zsh is loaded, in which case,
 # to know which specific one was loaded, run: echo $RANDOM_THEME
 # See https://github.com/ohmyzsh/ohmyzsh/wiki/Themes
-ZSH_THEME="fino"
+ZSH_THEME="agnoster"
+# ZSH_THEME="fino"
 
 # Secrets and per-machine overrides (untracked), e.g. ZSH_THEME. Sourced before
 # oh-my-zsh so overrides take effect. Copy secrets-dist.zsh -> secrets.zsh and fill in the values.
