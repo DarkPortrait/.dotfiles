@@ -45,6 +45,10 @@ export AC_DATA_API_STAGING_URL=""
 export AC_DATA_API_STAGING_USER=""
 export AC_DATA_API_STAGING_PASSWORD=""
 
+# Resend API key for Data Admin (sending-only). The opencode resend MCP does not
+# read it: that server is remote and signs in with OAuth.
+export RESEND_API_KEY=""
+
 # Slack MCP (optional): the official Slack MCP server needs an OAuth client from
 # an internal Slack app (https://api.slack.com/apps). Leave blank to keep the
 # slack server disabled in opencode.jsonc.
